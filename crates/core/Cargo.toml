@@ -8,6 +8,8 @@ description = "Entropa core — post-quantum (PQC) ML-DSA signatures (NIST FIPS 
 repository = "https://github.com/aimozart/entropa-public"
 homepage = "https://entropa.space"
 readme = "README.md"
+keywords = ["post-quantum", "pqc", "ml-dsa", "signatures", "merkle"]
+categories = ["cryptography"]
 
 [dependencies]
 ml-dsa = "0.1.3"
