@@ -1,5 +1,7 @@
 # entropa-public
 
+**Published on crates.io with Trusted Publishing (GitHub OIDC, no stored tokens):** [`entropa-core`](https://crates.io/crates/entropa-core) and [`entropa-node`](https://crates.io/crates/entropa-node).
+
 This repository exists for two packages published on [crates.io](https://crates.io): **`entropa-core`** and **`entropa-node`**. Publishing is done from here by GitHub Actions with crates.io Trusted Publishing (no stored tokens).
 
 ## What the crates are for
