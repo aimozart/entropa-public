@@ -1,5 +1,7 @@
 # entropa-core
 
+> **Early design.** This crate is the first Entropa design (a signed chain with consensus). The current product, the **Entropa Audit Trail** (a post-quantum signed, witnessed Merkle log with an offline verifier) and the **Entropa Gate**, is free and open source (Apache-2.0) at <https://github.com/aimozart/entropa-gate>; see <https://entropa.space>. Published with crates.io Trusted Publishing (GitHub OIDC, no stored tokens).
+
 Post-quantum blockchain primitives for [Entropa](https://entropa.space) — *"AI probes reach
 post-quantum consensus, seeded by a public randomness beacon."*
 
