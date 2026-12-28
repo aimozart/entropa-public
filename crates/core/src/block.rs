@@ -44,33 +44,6 @@ impl Transaction {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn content_hash_is_deterministic() {
-        let tx = Transaction::new("probe-1", "attest", "hello world");
-        assert_eq!(tx.content_hash(), tx.content_hash());
-    }
-
-    #[test]
-    fn content_hash_differs_for_different_content() {
-        let a = Transaction::new("probe-1", "attest", "hello world");
-        let b = Transaction::new("probe-1", "attest", "goodbye world");
-        assert_ne!(a.content_hash(), b.content_hash());
-    }
-
-    #[test]
-    fn content_hash_is_sensitive_to_every_field() {
-        let base = Transaction::new("probe-1", "attest", "payload");
-        let diff_from = Transaction::new("probe-2", "attest", "payload");
-        let diff_kind = Transaction::new("probe-1", "register", "payload");
-        assert_ne!(base.content_hash(), diff_from.content_hash());
-        assert_ne!(base.content_hash(), diff_kind.content_hash());
-    }
-}
-
 /// One block in the chain.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Block {
@@ -111,4 +84,31 @@ pub fn block_digest(
     let tx_bytes = serde_json::to_vec(transactions).expect("transactions serialize");
     hasher.update(&tx_bytes);
     *hasher.finalize().as_bytes()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn content_hash_is_deterministic() {
+        let tx = Transaction::new("probe-1", "attest", "hello world");
+        assert_eq!(tx.content_hash(), tx.content_hash());
+    }
+
+    #[test]
+    fn content_hash_differs_for_different_content() {
+        let a = Transaction::new("probe-1", "attest", "hello world");
+        let b = Transaction::new("probe-1", "attest", "goodbye world");
+        assert_ne!(a.content_hash(), b.content_hash());
+    }
+
+    #[test]
+    fn content_hash_is_sensitive_to_every_field() {
+        let base = Transaction::new("probe-1", "attest", "payload");
+        let diff_from = Transaction::new("probe-2", "attest", "payload");
+        let diff_kind = Transaction::new("probe-1", "register", "payload");
+        assert_ne!(base.content_hash(), diff_from.content_hash());
+        assert_ne!(base.content_hash(), diff_kind.content_hash());
+    }
 }
