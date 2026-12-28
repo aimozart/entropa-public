@@ -4,7 +4,7 @@ This repository exists for two packages published on [crates.io](https://crates.
 
 ## What the crates are for
 
-- **`entropa-core`**: post-quantum signatures (ML-DSA, NIST FIPS-204, checked byte for byte against the official NIST test vectors), canonical hashing, and a verifiable, append-only chain of signed blocks. It is a pure, offline library.
+- **`entropa-core`**: post-quantum (PQC) signatures (ML-DSA, NIST FIPS 204, checked byte for byte against the official NIST test vectors), canonical hashing, and a verifiable, append-only chain of signed blocks. It is a pure, offline library.
 - **`entropa-node`**: a mempool and a proposer-selection and consensus engine built on `entropa-core`.
 
 ## History (the design in these crates is historical)
