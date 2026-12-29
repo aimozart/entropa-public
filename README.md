@@ -13,6 +13,9 @@ This repository exists for two packages published on [crates.io](https://crates.
 
 Entropa began in 2026 as a post-quantum, tamper-evident network for recording what AI agents do, built as a small blockchain-style chain. These two crates are that first design, published for anyone to use or learn from. The project later moved to a simpler, stronger design: a signed, append-only Merkle log with independent witnesses and no consensus network. That work is [entropa-gate](https://github.com/aimozart/entropa-gate) (Apache-2.0); it is not published from this repository. An early node build from it ([0.2.0](https://github.com/aimozart/entropa-gate/releases/tag/node-v0.2.0), Linux x86_64, with checksums, not signed with a release key) is on its releases page.
 
+## How the current project works
+https://entropa.space/method
+
 ## Licence
 
 The crates are published under the MIT licence (`LICENSE-MIT`). Not FIPS-validated; the NIST test vectors prove correctness against the standard's reference values, not certification. Provided as is, no warranty, use at your own risk.
